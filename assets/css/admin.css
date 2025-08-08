@@ -1,0 +1,611 @@
+/**
+ * MediaTronixs Integrated Labels - Admin Interface Styles
+ *
+ * This stylesheet provides comprehensive styling for the plugin's admin interface
+ * including settings pages, order management integration, label generation buttons,
+ * and status indicators following WordPress admin design conventions.
+ *
+ * @package MT_Integrated_Labels
+ * @since   1.0.0
+ */
+
+/* ==========================================================================
+   General Admin Styles
+   ========================================================================== */
+
+.mt-integrated-labels-admin {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.mt-admin-wrap {
+    margin: 10px 20px 0 2px;
+}
+
+.mt-admin-wrap h1 {
+    margin-bottom: 20px;
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   Settings Page Styles
+   ========================================================================== */
+
+.mt-settings-container {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    margin: 20px 0;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.mt-settings-header {
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+    padding: 15px 20px;
+}
+
+.mt-settings-header h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.mt-settings-content {
+    padding: 20px;
+}
+
+.mt-form-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.mt-form-table th {
+    width: 200px;
+    padding: 20px 10px 20px 0;
+    text-align: left;
+    font-weight: 600;
+    vertical-align: top;
+    color: #1d2327;
+}
+
+.mt-form-table td {
+    padding: 15px 10px 20px 0;
+    vertical-align: top;
+}
+
+.mt-form-table input[type="text"],
+.mt-form-table input[type="email"],
+.mt-form-table input[type="url"],
+.mt-form-table input[type="number"],
+.mt-form-table select,
+.mt-form-table textarea {
+    width: 100%;
+    max-width: 400px;
+    padding: 6px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #2c3338;
+    font-size: 14px;
+}
+
+.mt-form-table input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+.mt-form-table .description {
+    margin-top: 5px;
+    color: #646970;
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Order Admin Integration
+   ========================================================================== */
+
+.mt-order-metabox {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+.mt-order-metabox-header {
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+    padding: 12px 16px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.mt-order-metabox-content {
+    padding: 16px;
+}
+
+.mt-order-status-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.mt-status-item {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    background: #f6f7f7;
+    border-radius: 4px;
+    border-left: 4px solid #dcdcde;
+}
+
+.mt-status-item.ready {
+    border-left-color: #00a32a;
+    background: #f0f6fc;
+}
+
+.mt-status-item.pending {
+    border-left-color: #dba617;
+    background: #fcf9e8;
+}
+
+.mt-status-item.error {
+    border-left-color: #d63638;
+    background: #fcf0f1;
+}
+
+.mt-status-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.mt-status-text {
+    font-weight: 500;
+    color: #1d2327;
+}
+
+/* ==========================================================================
+   Action Buttons
+   ========================================================================== */
+
+.mt-button-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.mt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 12px;
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 3px;
+    color: #2c3338;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.mt-btn:hover {
+    background: #f0f0f1;
+    border-color: #8c8f94;
+    color: #1d2327;
+}
+
+.mt-btn:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: 2px solid transparent;
+}
+
+.mt-btn.primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.mt-btn.primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+    color: #fff;
+}
+
+.mt-btn.secondary {
+    background: #f6f7f7;
+    border-color: #c3c4c7;
+    color: #2c3338;
+}
+
+.mt-btn.danger {
+    background: #d63638;
+    border-color: #d63638;
+    color: #fff;
+}
+
+.mt-btn.danger:hover {
+    background: #b32d2e;
+    border-color: #b32d2e;
+}
+
+.mt-btn:disabled {
+    background: #f6f7f7;
+    border-color: #dcdcde;
+    color: #a7aaad;
+    cursor: not-allowed;
+}
+
+.mt-btn .dashicons {
+    margin-right: 5px;
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* ==========================================================================
+   Template Selection
+   ========================================================================== */
+
+.mt-template-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.mt-template-option {
+    position: relative;
+    border: 2px solid #c3c4c7;
+    border-radius: 6px;
+    padding: 15px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+
+.mt-template-option:hover {
+    border-color: #2271b1;
+}
+
+.mt-template-option.selected {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.mt-template-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.mt-template-preview {
+    width: 100%;
+    height: 120px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #646970;
+    font-size: 12px;
+    background-image: 
+        repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px);
+}
+
+.mt-template-name {
+    font-weight: 600;
+    color: #1d2327;
+    margin-bottom: 5px;
+}
+
+.mt-template-description {
+    font-size: 12px;
+    color: #646970;
+}
+
+/* ==========================================================================
+   Status Indicators and Notices
+   ========================================================================== */
+
+.mt-notice {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px;
+    margin: 15px 0;
+    border-left: 4px solid #72aee6;
+    background: #f0f6fc;
+    border-radius: 0 4px 4px 0;
+}
+
+.mt-notice.success {
+    border-left-color: #00a32a;
+    background: #f0f6fc;
+}
+
+.mt-notice.warning {
+    border-left-color: #dba617;
+    background: #fcf9e8;
+}
+
+.mt-notice.error {
+    border-left-color: #d63638;
+    background: #fcf0f1;
+}
+
+.mt-notice.info {
+    border-left-color: #72aee6;
+    background: #f0f6fc;
+}
+
+.mt-notice-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.mt-notice-message {
+    flex: 1;
+    margin: 0;
+    color: #1d2327;
+}
+
+.mt-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #f0f0f1;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.mt-progress-fill {
+    height: 100%;
+    background: #2271b1;
+    transition: width 0.3s ease;
+}
+
+/* ==========================================================================
+   Loading and Processing States
+   ========================================================================== */
+
+.mt-loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.mt-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #2271b1;
+    border-radius: 50%;
+    animation: mt-spin 1s linear infinite;
+}
+
+@keyframes mt-spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.mt-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #2271b1;
+    border-radius: 50%;
+    animation: mt-spin 1s linear infinite;
+    margin-right: 8px;
+}
+
+/* ==========================================================================
+   Bulk Actions
+   ========================================================================== */
+
+.mt-bulk-actions {
+    background: #f6f7f7;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.mt-bulk-actions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.mt-bulk-actions-title {
+    font-weight: 600;
+    color: #1d2327;
+    margin: 0;
+}
+
+.mt-bulk-progress {
+    margin: 10px 0;
+}
+
+.mt-bulk-progress-text {
+    font-size: 13px;
+    color: #646970;
+    margin-bottom: 5px;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media screen and (max-width: 782px) {
+    .mt-admin-wrap {
+        margin: 10px 10px 0 10px;
+    }
+
+    .mt-order-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mt-button-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mt-btn {
+        justify-content: center;
+        margin-bottom: 5px;
+    }
+
+    .mt-template-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .mt-form-table th,
+    .mt-form-table td {
+        display: block;
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .mt-form-table th {
+        padding-bottom: 5px;
+    }
+
+    .mt-form-table td {
+        padding-top: 5px;
+        padding-bottom: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .mt-settings-container {
+        margin: 10px 0;
+    }
+
+    .mt-settings-content {
+        padding: 15px;
+    }
+
+    .mt-notice {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .mt-notice-icon {
+        margin-bottom: 8px;
+        margin-right: 0;
+    }
+}
+
+/* ==========================================================================
+   WordPress Admin Color Scheme Compatibility
+   ========================================================================== */
+
+.admin-color-fresh .mt-btn.primary {
+    background: #0073aa;
+    border-color: #0073aa;
+}
+
+.admin-color-fresh .mt-btn.primary:hover {
+    background: #005177;
+    border-color: #005177;
+}
+
+.admin-color-light .mt-btn.primary {
+    background: #04a4cc;
+    border-color: #04a4cc;
+}
+
+.admin-color-light .mt-btn.primary:hover {
+    background: #037f9e;
+    border-color: #037f9e;
+}
+
+.admin-color-blue .mt-btn.primary {
+    background: #096484;
+    border-color: #096484;
+}
+
+.admin-color-blue .mt-btn.primary:hover {
+    background: #07526c;
+    border-color: #07526c;
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    .mt-admin-wrap {
+        margin: 0;
+        padding: 0;
+    }
+
+    .mt-btn,
+    .mt-bulk-actions,
+    .mt-template-selector {
+        display: none;
+    }
+
+    .mt-settings-container,
+    .mt-order-metabox {
+        border: none;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================================================
+   High Contrast Mode
+   ========================================================================== */
+
+@media (prefers-contrast: high) {
+    .mt-btn {
+        border-width: 2px;
+    }
+
+    .mt-template-option {
+        border-width: 3px;
+    }
+
+    .mt-notice {
+        border-left-width: 6px;
+    }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .mt-btn,
+    .mt-template-option,
+    .mt-progress-fill {
+        transition: none;
+    }
+
+    .mt-loading::after,
+    .mt-spinner {
+        animation: none;
+    }
+}
