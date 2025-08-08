@@ -218,6 +218,7 @@ function mt_integrated_labels_init() {
 /**
  * Get plugin option with default fallback.
  *
+    $settings = new MT_Settings();
  * @param string $key     The option key.
  * @param mixed  $default Default value if option doesn't exist.
  * @return mixed The option value or default.
@@ -340,7 +341,7 @@ add_action( 'plugins_loaded', 'mt_integrated_labels_init', 20 );
 
 // Add plugin action links
 add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function( $links ) {
-    $settings_link = '<a href="' . admin_url( 'admin.php?page=mt-integrated-labels-settings' ) . '">' . 
+    $settings_link = '<a href="' . admin_url( 'admin.php?page=mt-integrated-labels' ) . '">' . 
                      esc_html__( 'Settings', 'mt-integrated-labels' ) . '</a>';
     array_unshift( $links, $settings_link );
     return $links;

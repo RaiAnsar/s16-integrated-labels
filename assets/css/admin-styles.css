@@ -212,6 +212,6 @@
 /* Hide duplicate menu items */
 .toplevel_page_woocommerce .wp-submenu li a[href*="mt-integrated-labels-bulk"],
 .toplevel_page_woocommerce .wp-submenu li a[href*="mt-integrated-labels-logs"],
-.toplevel_page_woocommerce .wp-submenu li a[href*="mt-integrated-labels-settings"] {
+.toplevel_page_woocommerce .wp-submenu li a[href*="mt-integrated-labels"] {
     display: none !important;
 }

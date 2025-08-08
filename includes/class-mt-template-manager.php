@@ -102,7 +102,7 @@ class MT_Template_Manager {
 
         // Load template with output buffering to capture any PHP output
         ob_start();
-        include $template_path;
+        error_log("MT Loading template: " . $template_path); include $template_path;
         $template_content = ob_get_clean();
 
         if ( false === $template_content ) {
@@ -168,7 +168,7 @@ class MT_Template_Manager {
 
             // Load template with output buffering
             ob_start();
-            include $template_path;
+            error_log("MT Loading template: " . $template_path); include $template_path;
             $rendered_html = ob_get_clean();
 
             if ( false === $rendered_html ) {

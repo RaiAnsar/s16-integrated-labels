@@ -1,7 +1,6 @@
 <?php
 /**
- * S16 Integrated Label Template - ACTUALLY WORKING
- * ONE PAGE PER ORDER - NO EXCEPTIONS
+ * S16 Template - TCPDF Compatible with 80px images and better layout
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -22,17 +21,13 @@ if ( ! isset( $order ) || ! $order ) {
 }
 if ( ! $order ) return;
 
-// Get CDON order ID
-$cdon_order_id = '';
-$order_notes = wc_get_order_notes( array( 'order_id' => $order_id ) );
-foreach ( $order_notes as $note ) {
-    if ( strpos( $note->content, 'CDON Order ID:' ) !== false ) {
-        preg_match( '/CDON Order ID:\s*(\d+)/', $note->content, $matches );
-        if ( isset( $matches[1] ) ) {
-            $cdon_order_id = $matches[1];
-            break;
-        }
-    }
+// Get CDON order ID from meta fields
+$cdon_order_id = get_post_meta( $order_id, '_cdon_order_number', true );
+if ( empty( $cdon_order_id ) ) {
+    $cdon_order_id = get_post_meta( $order_id, '_ced_cdon_order_id', true );
+}
+if ( empty( $cdon_order_id ) ) {
+    $cdon_order_id = get_post_meta( $order_id, 'ced_cdon_purchase_id', true );
 }
 
 // Get DHL tracking
@@ -70,212 +65,103 @@ if ( $dhl_tracking ) {
     }
 }
 
+// Format shipping address on 1-2 lines
+$ship_name = $order->get_shipping_first_name() . ' ' . $order->get_shipping_last_name();
+$ship_address_parts = array();
+
+// Add address line 1
+if ( $order->get_shipping_address_1() ) {
+    $ship_address_parts[] = $order->get_shipping_address_1();
+}
+// Add address line 2 if exists
+if ( $order->get_shipping_address_2() ) {
+    $ship_address_parts[] = $order->get_shipping_address_2();
+}
+// Add city and postcode
+if ( $order->get_shipping_city() ) {
+    $ship_address_parts[] = $order->get_shipping_city() . ' ' . $order->get_shipping_postcode();
+}
+// Add country
+$country = $order->get_shipping_country();
+$country_name = isset( WC()->countries->countries[ $country ] ) ? WC()->countries->countries[ $country ] : $country;
+$ship_address_parts[] = $country_name;
+
+// Join with commas
+$ship_address_line = implode(', ', $ship_address_parts);
+
 $items = $order->get_items();
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<style type="text/css">
-@page { size: A4; margin: 0; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { 
-    font-family: Arial, sans-serif;
-    font-size: 10pt;
-}
 
-.page { 
-    width: 210mm; 
-    height: 297mm;
-    padding: 10mm;
-    page-break-after: always;
-    overflow: hidden;
-}
+<!-- Header with 30/70 split using table -->
+<table style="width: 100%; margin-bottom: 10px;">
+    <tr>
+        <td style="width: 30%; vertical-align: top; padding: 0;">
+            <strong>Order:</strong> #<?php echo esc_html( $order->get_order_number() ); ?><br/>
+            <strong>Date:</strong> <?php echo esc_html( $order->get_date_created()->format( 'd-m-Y' ) ); ?><br/>
+            <strong>CDON:</strong> <?php echo $cdon_order_id ? esc_html( $cdon_order_id ) : '-'; ?>
+        </td>
+        <td style="width: 70%; vertical-align: top; background-color: #f5f5f5; padding: 5px;">
+            <strong>Ship To:</strong><br/>
+            <?php echo esc_html( $ship_name ); ?><br/>
+            <?php echo esc_html( $ship_address_line ); ?>
+        </td>
+    </tr>
+</table>
 
-/* Header with TRUE 30/70 split on SAME ROW */
-.header {
-    width: 100%;
-    margin-bottom: 5mm;
-}
-
-.header-row {
-    display: flex;
-    width: 100%;
-}
-
-.header-left {
-    width: 30%;
-    padding-right: 5mm;
-}
-
-.header-right {
-    width: 70%;
-    background: #f5f5f5;
-    padding: 3mm;
-    border-radius: 2mm;
-}
-
-.order-line {
-    margin-bottom: 1mm;
-    font-size: 10pt;
-}
-
-.ship-title {
-    font-weight: bold;
-    margin-bottom: 2mm;
-}
-
-/* Products table */
-.products-table { 
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 5mm;
-}
-
-.products-table th { 
-    background: #e0e0e0;
-    border: 1px solid #999;
-    padding: 2mm;
-    text-align: center;
-    font-weight: bold;
-}
-
-.products-table td { 
-    border: 1px solid #ccc;
-    padding: 2mm;
-    vertical-align: middle;
-}
-
-.col-image { 
-    width: 60px;
-    text-align: center;
-}
-
-.col-product { 
-    width: auto;
-}
-
-.col-qty { 
-    width: 60px;
-    text-align: center;
-    font-weight: bold;
-    font-size: 12pt;
-}
-
-.product-image {
-    max-width: 50px;
-    max-height: 50px;
-    object-fit: contain;
-}
-
-/* DHL section - SAME PAGE */
-.dhl-section {
-    border-top: 2px dashed #999;
-    padding-top: 5mm;
-    text-align: center;
-}
-
-.dhl-label-image {
-    max-width: 100%;
-    max-height: 100mm;
-}
-
-.dhl-box {
-    border: 2px solid #d40511;
-    padding: 10mm;
-    display: inline-block;
-}
-
-/* NO PAGE BREAKS */
-@media print {
-    .page { page-break-inside: avoid; }
-}
-</style>
-</head>
-<body>
-
-<div class="page">
-    <!-- Header Section - TRUE 30/70 SPLIT ON SAME ROW -->
-    <div class="header">
-        <div class="header-row">
-            <div class="header-left">
-                <div class="order-line"><strong>Order:</strong> #<?php echo esc_html( $order->get_order_number() ); ?></div>
-                <div class="order-line"><strong>Date:</strong> <?php echo esc_html( $order->get_date_created()->format( 'd-m-Y' ) ); ?></div>
-                <?php if ( $cdon_order_id ) : ?>
-                <div class="order-line"><strong>CDON:</strong> <?php echo esc_html( $cdon_order_id ); ?></div>
-                <?php endif; ?>
-            </div>
-            <div class="header-right">
-                <div class="ship-title">Ship To:</div>
-                <?php echo esc_html( $order->get_shipping_first_name() . ' ' . $order->get_shipping_last_name() ); ?><br/>
-                <?php echo esc_html( $order->get_shipping_address_1() ); ?>
-                <?php if ( $order->get_shipping_address_2() ) : ?>
-                    , <?php echo esc_html( $order->get_shipping_address_2() ); ?>
-                <?php endif; ?><br/>
-                <?php echo esc_html( $order->get_shipping_city() . ', ' . $order->get_shipping_postcode() ); ?><br/>
+<!-- Products Table with proper column widths -->
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 10px;">
+    <thead>
+        <tr style="background-color: #e0e0e0;">
+            <th style="border: 1px solid #999; padding: 5px; text-align: center; width: 15%;">Image</th>
+            <th style="border: 1px solid #999; padding: 5px; text-align: left; width: 70%;">Product</th>
+            <th style="border: 1px solid #999; padding: 5px; text-align: center; width: 15%;">Quantity</th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php 
+        foreach ( $items as $item ) : 
+            $product = $item->get_product();
+            if ( ! $product ) continue;
+        ?>
+        <tr>
+            <td style="border: 1px solid #ccc; padding: 5px; text-align: center; width: 15%; vertical-align: middle;">
                 <?php 
-                $country = $order->get_shipping_country();
-                echo esc_html( isset( WC()->countries->countries[ $country ] ) ? WC()->countries->countries[ $country ] : $country ); 
-                ?>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Products Table -->
-    <table class="products-table">
-        <thead>
-            <tr>
-                <th class="col-image">Image</th>
-                <th class="col-product">Product</th>
-                <th class="col-qty">Quantity</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php 
-            foreach ( $items as $item ) : 
-                $product = $item->get_product();
-                if ( ! $product ) continue;
-            ?>
-            <tr>
-                <td class="col-image">
-                    <?php 
-                    $image_id = $product->get_image_id();
-                    if ( $image_id ) {
-                        $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
-                        if ( $image_url ) {
-                            echo '<img src="' . esc_url( $image_url ) . '" class="product-image" />';
-                        }
+                $image_id = $product->get_image_id();
+                if ( $image_id ) {
+                    $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
+                    if ( $image_url ) {
+                        // 80px height, auto width for proper aspect ratio
+                        echo '<img src="' . esc_url( $image_url ) . '" height="80" style="max-width: 100px;" />';
                     }
-                    ?>
-                </td>
-                <td class="col-product">
-                    <?php echo esc_html( $item->get_name() ); ?>
-                    <?php if ( $product->get_sku() ) : ?>
-                        <br/><small style="color:#666;">SKU: <?php echo esc_html( $product->get_sku() ); ?></small>
-                    <?php endif; ?>
-                </td>
-                <td class="col-qty"><?php echo esc_html( $item->get_quantity() ); ?></td>
-            </tr>
-            <?php endforeach; ?>
-        </tbody>
-    </table>
-    
-    <!-- DHL Label - SAME PAGE -->
-    <div class="dhl-section">
-        <?php if ( $dhl_label_image ) : ?>
-            <img src="<?php echo $dhl_label_image; ?>" class="dhl-label-image" />
-        <?php elseif ( $dhl_tracking ) : ?>
-            <div class="dhl-box">
-                <h2 style="color: #d40511;">DHL Express Worldwide</h2>
-                <p style="font-size: 14pt; margin-top: 5mm;">Tracking: <strong><?php echo esc_html( $dhl_tracking ); ?></strong></p>
-            </div>
-        <?php else : ?>
-            <div class="dhl-box" style="border-style: dashed; border-color: #999;">
-                <h2 style="color: #999;">DHL Label Pending</h2>
-            </div>
-        <?php endif; ?>
-    </div>
-</div>
+                }
+                ?>
+            </td>
+            <td style="border: 1px solid #ccc; padding: 5px; width: 70%; vertical-align: middle;">
+                <?php echo esc_html( $item->get_name() ); ?>
+                <?php if ( $product->get_sku() ) : ?>
+                    <br/><span style="color:#666; font-size: 8pt;">SKU: <?php echo esc_html( $product->get_sku() ); ?></span>
+                <?php endif; ?>
+            </td>
+            <td style="border: 1px solid #ccc; padding: 5px; text-align: center; vertical-align: middle; width: 15%;">
+                <strong style="font-size: 16pt; font-weight: bold;"><?php echo esc_html( $item->get_quantity() ); ?></strong>
+            </td>
+        </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
 
-</body>
-</html>
+<!-- DHL Section -->
+<div style="border-top: 2px dashed #999; padding-top: 10px; text-align: center;">
+    <?php if ( $dhl_label_image ) : ?>
+        <img src="<?php echo $dhl_label_image; ?>" style="max-width: 100%; max-height: 300px;" />
+    <?php elseif ( $dhl_tracking ) : ?>
+        <div style="border: 2px solid #d40511; padding: 20px; display: inline-block;">
+            <h2 style="color: #d40511;">DHL Express Worldwide</h2>
+            <p style="font-size: 14pt;">Tracking: <strong><?php echo esc_html( $dhl_tracking ); ?></strong></p>
+        </div>
+    <?php else : ?>
+        <div style="border: 2px dashed #999; padding: 20px; display: inline-block;">
+            <h2 style="color: #999;">DHL Label Pending</h2>
+        </div>
+    <?php endif; ?>
+</div>

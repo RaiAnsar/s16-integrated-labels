@@ -99,7 +99,7 @@ class MT_Integrated_Labels_Settings {
             __( 'Integrated Labels Settings', 'mt-integrated-labels' ),
             __( 'Label Settings', 'mt-integrated-labels' ),
             'manage_woocommerce',
-            'mt-integrated-labels-settings',
+            'mt-integrated-labels',
             array( $this, 'settings_page' )
         );
     }
@@ -250,6 +250,9 @@ class MT_Integrated_Labels_Settings {
         $sanitized['pdf_quality'] = in_array( $input['pdf_quality'], array( 'low', 'medium', 'high' ) ) ? $input['pdf_quality'] : 'high';
         
         // Cache enabled
+        // Testing mode
+        $sanitized["testing_mode"] = isset( $input["testing_mode"] ) ? "yes" : "no";
+
         $sanitized['cache_enabled'] = isset( $input['cache_enabled'] ) ? 'yes' : 'no';
         
         // Log level
