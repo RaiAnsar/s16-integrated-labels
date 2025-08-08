@@ -1,7 +1,7 @@
 <?php
 /**
- * S16 Integrated Label Template - Perfect Layout
- * Single page per order with optimized space usage
+ * S16 Integrated Label Template - SINGLE PAGE PER ORDER
+ * Strictly one page with no breaks
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -27,7 +27,7 @@ if ( ! $order ) {
     return;
 }
 
-// Get CDON order ID from notes
+// Get CDON order ID
 $cdon_order_id = '';
 $order_notes = wc_get_order_notes( array( 'order_id' => $order_id ) );
 foreach ( $order_notes as $note ) {
@@ -98,41 +98,37 @@ $items = $order->get_items();
         font-family: Arial, helvetica, sans-serif;
         margin: 0;
         padding: 0;
-        font-size: 10pt;
     }
     
     .page { 
         width: 210mm; 
         height: 297mm;
         padding: 8mm;
-        page-break-before: auto;
-        page-break-after: always;
-        page-break-inside: avoid;
-        position: relative;
+        overflow: hidden;
+        page-break-after: page;
     }
     
-    /* Header section with 30/70 split */
+    /* Header with 30/70 split */
     .header-section {
         display: table;
         width: 100%;
-        margin-bottom: 5mm;
+        margin-bottom: 3mm;
         border-bottom: 1px solid #ddd;
-        padding-bottom: 3mm;
+        padding-bottom: 2mm;
     }
     
     .header-left {
         display: table-cell;
         width: 30%;
         vertical-align: top;
-        font-size: 10pt;
-        line-height: 1.5;
+        font-size: 9pt;
     }
     
     .header-right {
         display: table-cell;
         width: 70%;
         vertical-align: top;
-        padding-left: 5mm;
+        padding-left: 3mm;
     }
     
     .order-info-line {
@@ -141,47 +137,40 @@ $items = $order->get_items();
     
     .ship-to-box {
         background: #f8f8f8;
-        padding: 3mm;
-        border-radius: 2mm;
+        padding: 2mm;
+        border-radius: 1mm;
     }
     
     .ship-to-title {
         font-weight: bold;
-        font-size: 11pt;
-        margin-bottom: 2mm;
+        font-size: 10pt;
+        margin-bottom: 1mm;
     }
     
     .ship-to-address {
-        font-size: 10pt;
-        line-height: 1.4;
+        font-size: 9pt;
+        line-height: 1.3;
     }
     
-    /* Products table */
-    .products-section {
-        margin-bottom: 5mm;
-    }
-    
+    /* Products table - compact */
     .products-table { 
         width: 100%;
         border-collapse: collapse;
-        font-size: 10pt;
+        margin-bottom: 3mm;
+        font-size: 9pt;
     }
     
     .products-table th { 
         background: #e8e8e8;
         border: 1px solid #ccc;
-        padding: 2mm;
+        padding: 1.5mm;
         font-weight: bold;
-        text-align: center;
-    }
-    
-    .products-table th.product-header {
         text-align: center;
     }
     
     .products-table td { 
         border: 1px solid #ddd;
-        padding: 2mm;
+        padding: 1.5mm;
         vertical-align: middle;
     }
     
@@ -192,7 +181,7 @@ $items = $order->get_items();
     
     .products-table td.col-product { 
         width: 70%;
-        padding-left: 3mm;
+        padding-left: 2mm;
     }
     
     .products-table td.col-qty { 
@@ -208,75 +197,50 @@ $items = $order->get_items();
         width: auto;
         height: auto;
         object-fit: contain;
-        display: inline-block;
     }
     
     .product-name {
-        font-size: 10pt;
+        font-size: 9pt;
     }
     
     .product-sku {
-        font-size: 8pt;
+        font-size: 7pt;
         color: #666;
-        margin-top: 1mm;
     }
     
-    /* DHL Label section */
+    /* DHL section - compact */
     .dhl-section {
-        margin-top: 5mm;
-        page-break-inside: avoid;
+        margin-top: 3mm;
     }
     
     .dhl-separator {
         border-top: 2px dashed #999;
-        margin-bottom: 5mm;
+        margin-bottom: 3mm;
     }
     
     .dhl-label-container {
-        max-width: 152mm;
-        max-height: 102mm;
-        margin: 0 auto;
         text-align: center;
     }
     
     .dhl-label-container img {
         max-width: 100%;
-        max-height: 100mm;
+        max-height: 90mm;
         width: auto;
         height: auto;
     }
     
     .dhl-fallback {
         border: 2px solid #d40511;
-        padding: 8mm;
+        padding: 5mm;
         text-align: center;
         max-width: 152mm;
         margin: 0 auto;
     }
     
-    .dhl-pending {
-        border: 2px dashed #999;
-        padding: 8mm;
-        text-align: center;
-        max-width: 152mm;
-        margin: 0 auto;
-    }
-    
-    /* Prevent page breaks */
     @media print {
         .page {
             page-break-inside: avoid;
-            page-break-after: always;
-        }
-        
-        .header-section,
-        .products-section,
-        .dhl-section {
-            page-break-inside: avoid;
-        }
-        
-        .products-table {
-            page-break-inside: avoid;
+            page-break-after: page;
         }
     }
 </style>
@@ -311,72 +275,66 @@ $items = $order->get_items();
     </div>
     
     <!-- Products Table -->
-    <div class="products-section">
-        <table class="products-table">
-            <thead>
-                <tr>
-                    <th>Image</th>
-                    <th class="product-header">Product</th>
-                    <th>Quantity</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php 
-                $row_count = 0;
-                $max_rows = 12; // Limit to ensure it fits on page
-                foreach ( $items as $item_id => $item ) : 
-                    if ( $row_count >= $max_rows ) break;
-                    $product = $item->get_product();
-                    if ( ! $product ) continue;
-                    $row_count++;
-                ?>
-                <tr>
-                    <td class="col-image">
-                        <?php 
-                        $image_id = $product->get_image_id();
-                        if ( $image_id ) {
-                            $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
-                            if ( $image_url ) {
-                                echo '<img src="' . esc_url( $image_url ) . '" class="product-image" alt="" />';
-                            } else {
-                                echo '-';
-                            }
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Product</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php 
+            $row_count = 0;
+            $max_rows = 15; // Limit rows to fit on page
+            foreach ( $items as $item_id => $item ) : 
+                if ( $row_count >= $max_rows ) break;
+                $product = $item->get_product();
+                if ( ! $product ) continue;
+                $row_count++;
+            ?>
+            <tr>
+                <td class="col-image">
+                    <?php 
+                    $image_id = $product->get_image_id();
+                    if ( $image_id ) {
+                        $image_url = wp_get_attachment_image_url( $image_id, 'thumbnail' );
+                        if ( $image_url ) {
+                            echo '<img src="' . esc_url( $image_url ) . '" class="product-image" />';
                         } else {
                             echo '-';
                         }
-                        ?>
-                    </td>
-                    <td class="col-product">
-                        <div class="product-name"><?php echo esc_html( $item->get_name() ); ?></div>
-                        <?php if ( $product->get_sku() ) : ?>
-                            <div class="product-sku">SKU: <?php echo esc_html( $product->get_sku() ); ?></div>
-                        <?php endif; ?>
-                    </td>
-                    <td class="col-qty"><?php echo esc_html( $item->get_quantity() ); ?></td>
-                </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    </div>
+                    } else {
+                        echo '-';
+                    }
+                    ?>
+                </td>
+                <td class="col-product">
+                    <div class="product-name"><?php echo esc_html( $item->get_name() ); ?></div>
+                    <?php if ( $product->get_sku() ) : ?>
+                        <div class="product-sku">SKU: <?php echo esc_html( $product->get_sku() ); ?></div>
+                    <?php endif; ?>
+                </td>
+                <td class="col-qty"><?php echo esc_html( $item->get_quantity() ); ?></td>
+            </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
     
     <!-- DHL Label Section -->
     <div class="dhl-section">
         <div class="dhl-separator"></div>
         <?php if ( $dhl_label_image ) : ?>
             <div class="dhl-label-container">
-                <img src="<?php echo $dhl_label_image; ?>" alt="DHL Label" />
+                <img src="<?php echo $dhl_label_image; ?>" />
             </div>
         <?php elseif ( $dhl_tracking ) : ?>
             <div class="dhl-fallback">
-                <h2 style="color: #d40511; margin-bottom: 3mm;">DHL Express Worldwide</h2>
-                <p style="font-size: 14pt; margin: 3mm 0;">
-                    Tracking: <strong><?php echo esc_html( $dhl_tracking ); ?></strong>
-                </p>
+                <h3 style="color: #d40511;">DHL Express - Tracking: <?php echo esc_html( $dhl_tracking ); ?></h3>
             </div>
         <?php else : ?>
-            <div class="dhl-pending">
-                <h2 style="color: #999; margin-bottom: 3mm;">DHL Label Pending</h2>
-                <p style="color: #666;">Label will be generated when order is processed</p>
+            <div class="dhl-fallback" style="border-style: dashed;">
+                <h3 style="color: #999;">DHL Label Pending</h3>
             </div>
         <?php endif; ?>
     </div>
